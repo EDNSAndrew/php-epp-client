@@ -50,12 +50,15 @@ class eppContact {
 
     /**
      *
-     * @param eppContactPostalInfo $postalInfo
-     * @param string $email
-     * @param string $voice
-     * @param string $fax
-     * @param string $password
-     * @param string $status
+     * @param eppContactPostalInfo|array|null $postalInfo
+     * @param string|null                     $email
+     * @param string|null                     $voice
+     * @param string|null                     $fax
+     * @param string|null                     $password
+     * @param string|null                     $status
+     * @param string|null                     $contactID
+     *
+     * @throws eppException
      */
     public function __construct($postalInfo = null, $email = null, $voice = null, $fax = null, $password = null, $status = null) {
         if ($postalInfo instanceof eppContactPostalInfo) {
