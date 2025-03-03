@@ -56,7 +56,9 @@ function infocontact($conn, $contactID) {
             echo "City: ".$response->getContactCity()."\n";
             echo "State:  ".$response->getContactProvince()."\n";
             echo "Country: ".$response->getContactCountrycode()."\n";
-
+            echo "Validated: ".$response->getValidated()."\n";
+            echo "Verified: ".$response->getVerified()."\n";
+            echo "Verification Requested: ".$response->getVerificationRequested()."\n";
             echo "Status:";
             foreach ($response->getContactStatus() as $status) {
                 echo "  ".$status."\n";
