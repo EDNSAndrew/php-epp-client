@@ -13,6 +13,9 @@ $this->addCommandResponse('Metaregistrar\EPP\rrpproxyEppTrusteeRequest', 'Metare
 include_once(dirname(__FILE__) . '/eppRequests/rrpproxyEppRenewalmodeRequest.php');
 $this->addCommandResponse('Metaregistrar\EPP\rrpproxyEppRenewalmodeRequest', 'Metaregistrar\EPP\eppUpdateDomainResponse');
 
+include_once(dirname(__FILE__) . '/eppRequests/rrpproxyEppTransfermodeRequest.php');
+$this->addCommandResponse('Metaregistrar\EPP\rrpproxyEppTransfermodeRequest', 'Metaregistrar\EPP\eppUpdateDomainResponse');
+
 include_once(dirname(__FILE__) . '/eppRequests/rrpproxyEppTransferDomainRequest.php');
 $this->addCommandResponse('Metaregistrar\EPP\rrpproxyEppTransferDomainRequest', 'Metaregistrar\EPP\eppTransferResponse');
 
