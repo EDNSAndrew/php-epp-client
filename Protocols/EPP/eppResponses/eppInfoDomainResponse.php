@@ -331,4 +331,26 @@ class eppInfoDomainResponse extends eppInfoResponse {
         return null;
     }
 
+    /**
+     * Retrieve the WHOIS privacy status for the domain.
+     *
+     * @return bool|null Returns true if WHOIS privacy is enabled, false if disabled, or null if the information is unavailable.
+     */
+    public function getWhoisPrivacy() : ?bool
+    {
+        // Check if keysys is enabled on this interface
+        if ($this->findNamespace('keysys')) {
+            $xpath = $this->xPath();
+            $results = $xpath->query('/epp:epp/epp:response/epp:extension/keysys:resData/keysys:infData/keysys:whoisprivacy');
+            foreach ($results as $result) {
+                if(intval($result->nodeValue) == 1) {
+                    return true;
+                } elseif(intval($result->nodeValue) == 0) {
+                    return false;
+                }
+            }
+        }
+        return null;
+    }
+
 }
