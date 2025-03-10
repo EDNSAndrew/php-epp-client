@@ -36,11 +36,12 @@ class eppUpdateContactRequest extends eppContactRequest {
         # Object create structure
         #
         $this->contactobject->appendChild($this->createElement('contact:id', $contactid));
-        if ($updateInfo instanceof eppContact) {
-            $chgcmd = $this->createElement('contact:chg');
-            $this->addContactChanges($chgcmd, $updateInfo);
-            if ($chgcmd->hasChildNodes()) {
-                $this->contactobject->appendChild($chgcmd);
+        # EPP always expects add/remove/change IN THAT ORDER!
+        if ($addInfo instanceof eppContact) {
+            $addcmd = $this->createElement('contact:add');
+            $this->addContactStatus($addcmd, $addInfo);
+            if ($addcmd->hasChildNodes()) {
+                $this->contactobject->appendChild($addcmd);
             }
         }
         if ($removeInfo instanceof eppContact) {
@@ -50,11 +51,11 @@ class eppUpdateContactRequest extends eppContactRequest {
                 $this->contactobject->appendChild($remcmd);
             }
         }
-        if ($addInfo instanceof eppContact) {
-            $addcmd = $this->createElement('contact:add');
-            $this->addContactStatus($addcmd, $addInfo);
-            if ($addcmd->hasChildNodes()) {
-                $this->contactobject->appendChild($addcmd);
+        if ($updateInfo instanceof eppContact) {
+            $chgcmd = $this->createElement('contact:chg');
+            $this->addContactChanges($chgcmd, $updateInfo);
+            if ($chgcmd->hasChildNodes()) {
+                $this->contactobject->appendChild($chgcmd);
             }
         }
     }
