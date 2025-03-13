@@ -64,18 +64,21 @@ class fee07EppCheckDomainRequest extends eppCheckDomainRequest {
         $check = $this->createElement('fee:check');
         $check->setAttribute('xmlns:fee','urn:ietf:params:xml:ns:fee-0.7');
         $fdomain = $this->createElement('fee:domain');
+
         $name = $this->createElement('fee:name', $domain);
         $fdomain->appendChild($name);
+
         $cmd = $this->createElement('fee:command',$command);
-        if ($period) {
-            $per = $this->createElement('fee:period',$period);
-            $per->setAttribute('unit','y');
-            $cmd->appendChild($per);
-        }
         if ($phase) {
             $cmd->setAttribute('phase',$phase);
         }
         $fdomain->appendChild($cmd);
+
+        if ($period) {
+            $per = $this->createElement('fee:period',$period);
+            $per->setAttribute('unit','y');
+            $fdomain->appendChild($per);
+        }
         $check->appendChild($fdomain);
         $this->getExtension()->appendChild($check);
         $this->addSessionId();
