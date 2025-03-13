@@ -126,6 +126,7 @@ class fee07EppCheckdomainResponse extends eppCheckDomainResponse {
             'currency'      => $this->getFeeCurrency(),
             'command'       => $this->getFeeCommand(),
             'class'         => $this->getFeeClass(),
+            'amount'        => $this->getFeeAmount(),
             'period'        => $this->getFeePeriod(),
             'period_unit'   => $this->getFeePeriodUnit(),
             'refundable'    => $this->getFeeRefundable(),
@@ -291,6 +292,25 @@ class fee07EppCheckdomainResponse extends eppCheckDomainResponse {
         $result = $xpath->query('/epp:epp/epp:response/epp:extension/fee:chkData/fee:cd/fee:name');
         if ($result->length > 0) {
             return $result[0]->nodeValue;
+        }
+    }
+
+    /**
+     * Retrieves the fee amount from the XML response using the registered namespace.
+     *
+     * This method executes an XPath query to locate the fee:fee node within
+     * the fee:chkData structure. If the node is found, its value is converted to a float
+     * and returned.
+     *
+     * @return float|null Returns the fee amount as a float if found, or null if not present.
+     */
+    public function getFeeAmount()
+    {
+        $xpath = $this->xPath();
+        $xpath->registerNamespace('fee', 'urn:ietf:params:xml:ns:fee-0.7');
+        $result = $xpath->query('/epp:epp/epp:response/epp:extension/fee:chkData/fee:cd/fee:fee');
+        if ($result->length > 0) {
+            return floatval($result[0]->nodeValue);
         }
     }
 }
