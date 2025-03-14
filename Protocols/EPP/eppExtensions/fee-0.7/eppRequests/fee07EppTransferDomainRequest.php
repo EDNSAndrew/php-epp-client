@@ -13,7 +13,7 @@ namespace Metaregistrar\EPP;
  * Class fee07EppTransferDomainRequest
  * @package Metaregistrar\EPP
  */
-class fee07EppTransferDomainRequest extends eppTransferRequest {
+class fee07EppTransferDomainRequest extends rrpproxyEppTransferDomainRequest {
 
     function __construct($operation, $object, $amount, $currency = null, $usecdata = true) {
         parent::__construct($operation, $object, $usecdata);

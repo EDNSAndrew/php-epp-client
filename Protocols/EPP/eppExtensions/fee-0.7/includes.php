@@ -20,5 +20,6 @@ include_once(dirname(__FILE__) . '/../rgp-1.0/eppRequests/eppRgpRestoreRequest.p
 include_once(dirname(__FILE__) . '/eppRequests/fee07EppRgpRestoreRequest.php');
 $this->addCommandResponse('Metaregistrar\EPP\fee07EppRgpRestoreRequest', 'Metaregistrar\EPP\eppRgpRestoreResponse');
 
+include_once(dirname(__FILE__) . '/../keysys-1.0/eppRequests/rrpproxyEppTransferDomainRequest.php');
 include_once(dirname(__FILE__) . '/eppRequests/fee07EppTransferDomainRequest.php');
 $this->addCommandResponse('Metaregistrar\EPP\fee07EppTransferDomainRequest', 'Metaregistrar\EPP\eppTransferResponse');
