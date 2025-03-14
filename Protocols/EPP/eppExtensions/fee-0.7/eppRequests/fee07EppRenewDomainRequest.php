@@ -13,10 +13,10 @@ namespace Metaregistrar\EPP;
  * Class fee07EppRenewDomainRequest
  * @package Metaregistrar\EPP
  */
-class fee07EppRenewDomainRequest extends eppCreateDomainRequest {
+class fee07EppRenewDomainRequest extends eppRenewRequest {
 
-    function __construct($createinfo, $amount, $currency = null, $forcehostattr = false, $namespacesinroot = true, $usecdata = true) {
-        parent::__construct($createinfo, $forcehostattr, $namespacesinroot, $usecdata);
+    function __construct($createinfo, $expdate = null, $amount = null, $currency = null, $forcehostattr = false, $namespacesinroot = true, $usecdata = true) {
+        parent::__construct($createinfo, $expdate, $forcehostattr, $namespacesinroot, $usecdata);
         $this->addFee($amount, $currency);
     }
 
@@ -32,7 +32,10 @@ class fee07EppRenewDomainRequest extends eppCreateDomainRequest {
      *
      * @return void
      */
-    public function addFee($amount, $currency = null) {
+    public function addFee($amount = null, $currency = null) {
+        if (!$amount) {
+            return;
+        }
         if (!$this->extension) {
             $this->extension = $this->createElement('extension');
             $this->getCommand()->appendChild($this->extension);
