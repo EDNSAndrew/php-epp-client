@@ -27,3 +27,6 @@ $this->addCommandResponse('Metaregistrar\EPP\rrpproxyEppCreateContactRequest', '
 
 include_once(dirname(__FILE__) . '/eppResponses/rrpproxyEppInfoContactResponse.php');
 $this->addCommandResponse('Metaregistrar\EPP\eppInfoContactRequest', 'Metaregistrar\EPP\rrpproxyEppInfoContactResponse');
+
+include_once(dirname(__FILE__) . '/eppResponses/rrpproxyEppPollResponse.php');
+$this->addCommandResponse('Metaregistrar\EPP\eppPollRequest', 'Metaregistrar\EPP\rrpproxyEppPollResponse');
