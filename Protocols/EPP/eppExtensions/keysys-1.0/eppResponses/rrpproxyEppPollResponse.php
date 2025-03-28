@@ -26,4 +26,49 @@ class rrpproxyEppPollResponse extends eppPollResponse
     public function getKeysysInfo() : ?string {
         return $this->queryPath('/epp:epp/epp:response/epp:extension/keysys:poll/keysys:info');
     }
+
+    /**
+     * Retrieves the job ID from the poll message.
+     *
+     * @return int|null The job ID as an integer, or null if not found.
+     */
+    public function getJobId() : ?int {
+        return $this->queryPath('/epp:epp/epp:response/epp:extension/keysys:poll/keysys:jobid');
+    }
+
+    /**
+     * Retrieves the owner change status from the parsed query path.
+     *
+     * @return string|null The owner change status as a string, or null if not found.
+     */
+    public function getOwnerchangeStatus() : ?string {
+        return $this->queryPath('/epp:epp/epp:response/epp:extension/keysys:poll/keysys:data/ownerchange_status');
+    }
+
+    /**
+     * Retrieves the value of the losing registrant from the specified query path.
+     *
+     * @return string|null The losing registrant if found, or null if not present.
+     */
+    public function getLosingRegistrant() : ?string {
+        return $this->queryPath('/epp:epp/epp:response/epp:extension/keysys:poll/keysys:data/losing_registrant');
+    }
+
+    /**
+     * Retrieves the value of the gaining registrant from the specified query path.
+     *
+     * @return string|null The gaining registrant if found, or null if not present.
+     */
+    public function getGainingRegistrant() : ?string {
+        return $this->queryPath('/epp:epp/epp:response/epp:extension/keysys:poll/keysys:data/gaining_registrant');
+    }
+
+    /**
+     * Retrieves the reason value from the specified query path.
+     *
+     * @return string|null The reason if found, or null if not present.
+     */
+    public function getReason() : ?string {
+        return $this->queryPath('/epp:epp/epp:response/epp:extension/keysys:poll/keysys:data/reason');
+    }
 }
