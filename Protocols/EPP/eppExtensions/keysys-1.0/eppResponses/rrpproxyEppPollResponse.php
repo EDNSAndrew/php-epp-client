@@ -84,4 +84,40 @@ class rrpproxyEppPollResponse extends eppPollResponse
     public function getReason() : ?string {
         return $this->queryPath('/epp:epp/epp:response/epp:extension/keysys:poll/keysys:data/epp:reason');
     }
+
+    /**
+     * Retrieves the renewal period value from the specified query path.
+     *
+     * @return string|null The renewal period if found, or null if not present.
+     */
+    public function getRenewalPeriod() : ?string {
+        return $this->queryPath('/epp:epp/epp:response/epp:extension/keysys:poll/keysys:data/epp:period');
+    }
+
+    /**
+     * Retrieves the value of the autorenew status from the specified query path.
+     *
+     * @return int|null The autorenew status if found, or null if not present.
+     */
+    public function getAutorenew() : ?int {
+        return $this->queryPath('/epp:epp/epp:response/epp:extension/keysys:poll/keysys:data/epp:autorenew');
+    }
+
+    /**
+     * Retrieves the value of the current registrar from the specified query path.
+     *
+     * @return string|null The current registrar if found, or null if not present.
+     */
+    public function getCurrentRegistrar() : ?string {
+        return $this->queryPath('/epp:epp/epp:response/epp:extension/keysys:poll/keysys:data/epp:currentRegistrar');
+    }
+
+    /**
+     * Retrieves the value of the requesting registrar from the specified query path.
+     *
+     * @return string|null The requesting registrar if found, or null if not present.
+     */
+    public function getRequestingRegistrar() : ?string {
+        return $this->queryPath('/epp:epp/epp:response/epp:extension/keysys:poll/keysys:data/epp:requestingRegistrar');
+    }
 }
