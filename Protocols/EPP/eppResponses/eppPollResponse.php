@@ -205,6 +205,24 @@ class eppPollResponse extends eppResponse {
     }
 
     /**
+     * Retrieve the contact ID based on the message type.
+     * @return null|string
+     */
+    public function getContactId() {
+        $this->messageType = $this->getMessageType();
+        return $this->queryPath('/epp:epp/epp:response/epp:resData/contact:'.$this->messageType.'Data/contact:id');
+    }
+
+    /**
+     * Retrieve the host name from the response data.
+     * @return null|string
+     */
+    public function getHostName() {
+        $this->messageType = $this->getMessageType();
+        return $this->queryPath('/epp:epp/epp:response/epp:resData/host:'.$this->messageType.'Data/host:name');
+    }
+
+    /**
      * If present, retrieve the current status of the domain name in question
      * @return null|string
      */
