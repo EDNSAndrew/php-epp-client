@@ -42,7 +42,7 @@ class rrpproxyEppPollResponse extends eppPollResponse
      * @return int|null The job ID as an integer, or null if not found.
      */
     public function getJobId() : ?int {
-        return $this->queryPath('/epp:epp/epp:response/epp:extension/keysys:poll/keysys:jobid');
+        return $this->queryPath('/epp:epp/epp:response/epp:extension/keysys:poll/keysys:data/epp:jobid');
     }
 
     /**
@@ -51,7 +51,7 @@ class rrpproxyEppPollResponse extends eppPollResponse
      * @return string|null The owner change status as a string, or null if not found.
      */
     public function getOwnerchangeStatus() : ?string {
-        return $this->queryPath('/epp:epp/epp:response/epp:extension/keysys:poll/keysys:data/ownerchange_status');
+        return $this->queryPath('/epp:epp/epp:response/epp:extension/keysys:poll/keysys:data/epp:ownerchange_status');
     }
 
     /**
@@ -60,7 +60,7 @@ class rrpproxyEppPollResponse extends eppPollResponse
      * @return string|null The losing registrant if found, or null if not present.
      */
     public function getLosingRegistrant() : ?string {
-        return $this->queryPath('/epp:epp/epp:response/epp:extension/keysys:poll/keysys:data/losing_registrant');
+        return $this->queryPath('/epp:epp/epp:response/epp:extension/keysys:poll/keysys:data/epp:losing_registrant');
     }
 
     /**
@@ -69,7 +69,7 @@ class rrpproxyEppPollResponse extends eppPollResponse
      * @return string|null The gaining registrant if found, or null if not present.
      */
     public function getGainingRegistrant() : ?string {
-        return $this->queryPath('/epp:epp/epp:response/epp:extension/keysys:poll/keysys:data/gaining_registrant');
+        return $this->queryPath('/epp:epp/epp:response/epp:extension/keysys:poll/keysys:data/epp:gaining_registrant');
     }
 
     /**
@@ -78,6 +78,6 @@ class rrpproxyEppPollResponse extends eppPollResponse
      * @return string|null The reason if found, or null if not present.
      */
     public function getReason() : ?string {
-        return $this->queryPath('/epp:epp/epp:response/epp:extension/keysys:poll/keysys:data/reason');
+        return $this->queryPath('/epp:epp/epp:response/epp:extension/keysys:poll/keysys:data/epp:reason');
     }
 }
