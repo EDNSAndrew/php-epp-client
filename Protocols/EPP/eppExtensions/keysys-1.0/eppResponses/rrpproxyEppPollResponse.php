@@ -19,6 +19,15 @@ class rrpproxyEppPollResponse extends eppPollResponse
     }
 
     /**
+     * Retrieves the pan date value from the specified query path.
+     *
+     * @return string|null The pan date if found, or null if not present.
+     */
+    public function getPanDate() : ?string {
+        return $this->queryPath('/epp:epp/epp:response/epp:resData/domain:panData/domain:paDate');
+    }
+
+    /**
      * Retrieves information from the specified query path related to keysys.
      *
      * @return string|null Returns the retrieved keysys information as a string, or null if no information is available.

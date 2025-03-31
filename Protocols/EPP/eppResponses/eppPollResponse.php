@@ -40,7 +40,12 @@ class eppPollResponse extends eppResponse {
     const TYPE_RENEW = 'ren';
     const TYPE_UNKNOWN = 'unknown';
 
+    const OBJ_TYPE_DOMAIN = 'domain';
+    const OBJ_TYPE_CONTACT = 'contact';
+    const OBJ_TYPE_HOST = 'host';
+
     private $messageType = null;
+    private $objectType = null;
 
     function __construct() {
         parent::__construct();
@@ -103,30 +108,91 @@ class eppPollResponse extends eppResponse {
             $xpath = $this->xPath();
             $result = $xpath->query('/epp:epp/epp:response/epp:resData/domain:trnData');
             if ((is_object($result)) && ($result->length>0)) {
+                $this->objectType = self::OBJ_TYPE_DOMAIN;
                 return self::TYPE_TRANSFER;
             }
             $result = $xpath->query('/epp:epp/epp:response/epp:resData/domain:creData');
             if ((is_object($result)) && ($result->length>0)) {
+                $this->objectType = self::OBJ_TYPE_DOMAIN;
+                return self::TYPE_CREATE;
+            }
+            $result = $xpath->query('/epp:epp/epp:response/epp:resData/contact:creData');
+            if ((is_object($result)) && ($result->length>0)) {
+                $this->objectType = self::OBJ_TYPE_CONTACT;
+                return self::TYPE_CREATE;
+            }
+            $result = $xpath->query('/epp:epp/epp:response/epp:resData/host:creData');
+            if ((is_object($result)) && ($result->length>0)) {
+                $this->objectType = self::OBJ_TYPE_HOST;
                 return self::TYPE_CREATE;
             }
             $result = $xpath->query('/epp:epp/epp:response/epp:resData/domain:chkData');
             if ((is_object($result)) && ($result->length>0)) {
+                $this->objectType = self::OBJ_TYPE_DOMAIN;
+                return self::TYPE_CHECK;
+            }
+            $result = $xpath->query('/epp:epp/epp:response/epp:resData/contact:chkData');
+            if ((is_object($result)) && ($result->length>0)) {
+                $this->objectType = self::OBJ_TYPE_CONTACT;
+                return self::TYPE_CHECK;
+            }
+            $result = $xpath->query('/epp:epp/epp:response/epp:resData/host:chkData');
+            if ((is_object($result)) && ($result->length>0)) {
+                $this->objectType = self::OBJ_TYPE_HOST;
                 return self::TYPE_CHECK;
             }
             $result = $xpath->query('/epp:epp/epp:response/epp:resData/domain:infData');
             if ((is_object($result)) && ($result->length>0)) {
+                $this->objectType = self::OBJ_TYPE_DOMAIN;
+                return self::TYPE_INFO;
+            }
+            $result = $xpath->query('/epp:epp/epp:response/epp:resData/contact:infData');
+            if ((is_object($result)) && ($result->length>0)) {
+                $this->objectType = self::OBJ_TYPE_CONTACT;
+                return self::TYPE_INFO;
+            }
+            $result = $xpath->query('/epp:epp/epp:response/epp:resData/host:infData');
+            if ((is_object($result)) && ($result->length>0)) {
+                $this->objectType = self::OBJ_TYPE_HOST;
                 return self::TYPE_INFO;
             }
             $result = $xpath->query('/epp:epp/epp:response/epp:resData/domain:panData');
             if ((is_object($result)) && ($result->length>0)) {
+                $this->objectType = self::OBJ_TYPE_DOMAIN;
+                return self::TYPE_PAN;
+            }
+            $result = $xpath->query('/epp:epp/epp:response/epp:resData/contact:panData');
+            if ((is_object($result)) && ($result->length>0)) {
+                $this->objectType = self::OBJ_TYPE_CONTACT;
+                return self::TYPE_PAN;
+            }
+            $result = $xpath->query('/epp:epp/epp:response/epp:resData/host:panData');
+            if ((is_object($result)) && ($result->length>0)) {
+                $this->objectType = self::OBJ_TYPE_HOST;
                 return self::TYPE_PAN;
             }
             $result = $xpath->query('/epp:epp/epp:response/epp:resData/domain:renData');
             if ((is_object($result)) && ($result->length>0)) {
+                $this->objectType = self::OBJ_TYPE_DOMAIN;
                 return self::TYPE_RENEW;
             }
+
+            $this->objectType = null;
             return self::TYPE_UNKNOWN;
         }
+    }
+
+    /**
+     * Return the object type
+     * @return null|string
+     */
+    public function getObjectType()
+    {
+        if (!$this->objectType) {
+            $this->getMessageType();
+        }
+        return $this->objectType;
+
     }
 
     /**
