@@ -15,7 +15,6 @@ class rrpproxyEppPollResponse extends eppPollResponse
      * @return int|null The PAN result as an integer, or null if not found.
      */
     public function getPanResult() : ?int {
-        echo '/epp:epp/epp:response/epp:resData/'.$this->getObjectType().':panData/'.$this->getObjectType().':name/@paResult';
         if($this->getObjectType() == eppPollResponse::OBJ_TYPE_CONTACT) {
             return $this->queryPath('/epp:epp/epp:response/epp:resData/'.$this->getObjectType().':panData/'.$this->getObjectType().':id/@paResult');
         }
