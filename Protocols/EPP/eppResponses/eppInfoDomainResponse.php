@@ -341,7 +341,7 @@ class eppInfoDomainResponse extends eppInfoResponse {
         // Check if keysys is enabled on this interface
         if ($this->findNamespace('keysys')) {
             $xpath = $this->xPath();
-            $results = $xpath->query('/epp:epp/epp:response/epp:extension/keysys:resData/keysys:infData/keysys:whoisprivacy');
+            $results = $xpath->query('/epp:epp/epp:response/epp:extension/keysys:resData/keysys:infData/keysys:whois-privacy');
             foreach ($results as $result) {
                 if(intval($result->nodeValue) == 1) {
                     return true;

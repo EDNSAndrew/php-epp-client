@@ -49,6 +49,7 @@ function infodomain($conn, $domainname) {
         echo "Created on " . $response->getDomainCreateDate() . "\n";
         echo "Last update on ".$response->getDomainUpdateDate()."\n";
         echo "Registrant " . $d->getRegistrant() . "\n";
+        echo "Whois Privacy " . $response->getWhoisPrivacy() . "\n";
         echo "Status info:\n";
         foreach ($d->getStatuses() as $status) {
             echo "  ".$status."\n";
