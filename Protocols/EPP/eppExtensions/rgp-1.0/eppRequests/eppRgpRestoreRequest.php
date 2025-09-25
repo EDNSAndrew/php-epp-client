@@ -1,6 +1,8 @@
 <?php
 namespace Metaregistrar\EPP;
 
+use DOMException;
+
 /**
  * Class eppRgpRestoreRequest
  */
@@ -8,10 +10,13 @@ class eppRgpRestoreRequest extends eppUpdateDomainRequest
 {
     /**
      * eppRgpRestoreRequest constructor.
+     *
      * @param eppDomain      $objectname
      * @param eppDomain|null $addinfo
      * @param eppDomain|null $removeinfo
      * @param eppDomain|null $updateinfo
+     *
+     * @throws eppException|DOMException
      */
     public function __construct(eppDomain $objectname, $addinfo = null, $removeinfo = null, $updateinfo = null)
     {
@@ -25,7 +30,7 @@ class eppRgpRestoreRequest extends eppUpdateDomainRequest
         }
         parent::__construct($domainname, null, null, $updateinfo);
         $rgp = $this->createElement('rgp:update');
-        //$this->addExtension('xmlns:rgp', 'urn:ietf:params:xml:ns:rgp-1.0');
+        $this->addExtension('xmlns:rgp', 'urn:ietf:params:xml:ns:rgp-1.0');
         $restore = $this->createElement('rgp:restore');
         $restore->setAttribute('op', 'request');
         $rgp->appendChild($restore);
