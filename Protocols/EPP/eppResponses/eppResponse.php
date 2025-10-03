@@ -92,6 +92,9 @@ class eppResponse extends \DOMDocument {
         parent::__construct();
         $this->formatOutput = true;
         $this->originalrequest = $originalrequest;
+        if(!is_null($originalrequest)) {
+            $this->loadXML($originalrequest);
+        }
         #$this->validateOnParse = true;
     }
 
