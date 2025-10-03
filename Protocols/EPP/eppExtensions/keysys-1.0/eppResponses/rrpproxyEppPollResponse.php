@@ -8,6 +8,16 @@ namespace Metaregistrar\EPP;
  */
 class rrpproxyEppPollResponse extends eppPollResponse
 {
+    /**
+     * Constructor method for initializing the instance with an optional original request.
+     *
+     * @param string|null $originalrequest The original request to initialize with, if provided.
+     *
+     * @return void
+     */
+    function __construct($originalrequest = null) {
+        parent::__construct($originalrequest);
+    }
 
     /**
      * Retrieves the PAN result from the parsed query path.
