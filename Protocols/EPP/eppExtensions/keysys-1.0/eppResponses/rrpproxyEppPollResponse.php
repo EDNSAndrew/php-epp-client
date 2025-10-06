@@ -12,11 +12,12 @@ class rrpproxyEppPollResponse extends eppPollResponse
      * Constructor method for initializing the instance with an optional original request.
      *
      * @param string|null $originalrequest The original request to initialize with, if provided.
+     * @param string|null $xml The XML response to parse, if provided.
      *
      * @return void
      */
-    function __construct($originalrequest = null) {
-        parent::__construct($originalrequest);
+    function __construct($originalrequest = null, ?string $xml = null) {
+        parent::__construct($originalrequest, $xml);
     }
 
     /**
