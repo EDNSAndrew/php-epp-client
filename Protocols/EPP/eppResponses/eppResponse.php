@@ -88,12 +88,12 @@ class eppResponse extends \DOMDocument {
      */
     public $defaultnamespace;
 
-    public function __construct($originalrequest = null) {
+    public function __construct($originalrequest = null, ?string $xml = null) {
         parent::__construct();
         $this->formatOutput = true;
         $this->originalrequest = $originalrequest;
-        if(!is_null($originalrequest)) {
-            $this->loadXML($originalrequest);
+        if(!is_null($xml) && (strlen($xml) > 0)) {
+            $this->loadXML($xml);
         }
         #$this->validateOnParse = true;
     }

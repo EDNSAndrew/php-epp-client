@@ -47,8 +47,8 @@ class eppPollResponse extends eppResponse {
     private $messageType = null;
     private $objectType = null;
 
-    function __construct($originalrequest = null) {
-        parent::__construct($originalrequest);
+    function __construct($originalrequest = null, ?string $xml = null) {
+        parent::__construct($originalrequest, $xml);
     }
 
     function __destruct() {
