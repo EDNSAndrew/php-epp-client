@@ -9,6 +9,14 @@ namespace Metaregistrar\EPP;
 class rrpproxyEppPollResponse extends eppPollResponse
 {
     /**
+     * Namespaces required to process poll messages.
+     */
+    public const array DEFAULT_NAMESPACES = [
+        'urn:ietf:params:xml:ns:domain-1.0' => 'domain',
+        'urn:ietf:params:xml:ns:contact-1.0' => 'contact',
+        'urn:ietf:params:xml:ns:host-1.0' => 'host'
+    ];
+    /**
      * Constructor method for initializing the instance with an optional original request.
      *
      * @param string|null $originalrequest The original request to initialize with, if provided.
@@ -18,6 +26,7 @@ class rrpproxyEppPollResponse extends eppPollResponse
      */
     function __construct($originalrequest = null, ?string $xml = null) {
         parent::__construct($originalrequest, $xml);
+        $this->setXpath(self::DEFAULT_NAMESPACES);
     }
 
     /**
